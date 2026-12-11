@@ -8,7 +8,18 @@
 <meta property="og:title" content="Examen Final Oral Integrador — Física I">
 <meta property="og:description" content="Banco Oficial de 53 tarjetas de Evaluación Oral Integradora. Vista del estudiante y vista del tribunal.">
 <meta property="og:type" content="website">
-<title>Examen Final Oral Integrador — Física I</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{color-scheme:light dark}
+  body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head>
+<body>
+</head><body>
+<title>Examen Integrador Física I</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 
 <style>
@@ -23,7 +34,6 @@
   --fam-P:#45709C; --fam-P-w:#EAEFF5; --fam-K:#004F48; --fam-K-w:#E2EDEB;
   --fam-X:#855800; --fam-X-w:#F3EBDC; --fam-M:#5D317F; --fam-M-w:#EEE9F3;
   --fam-I:#6E0C14; --fam-I-w:#F4E6E7;
-  --T:var(--fam-I);
   --f-display:"Source Serif 4",Georgia,"Times New Roman",serif;
   --f-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -156,22 +166,15 @@ button{font:inherit; cursor:pointer; border-radius:3px}
 .ad li{font-size:13.5px; line-height:1.5; color:var(--ink-2); padding-left:14px; position:relative}
 .ad li::before{content:"–"; position:absolute; left:0; color:var(--faint)}
 
-/* franja de tiempos */
-.mini-band{display:flex; gap:2px; height:9px; margin-bottom:18px}
-.mini-band i{display:block; border-radius:1px; background:var(--steel)}
 .pasos-exp{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px}
 .pasos-exp li{
-  display:grid; grid-template-columns:22px 1fr auto; gap:13px; align-items:baseline;
+  display:grid; grid-template-columns:22px 1fr; gap:13px; align-items:baseline;
   padding:10px 2px; border-bottom:1px solid var(--rule);
 }
 .pasos-exp li:last-child{border-bottom:0}
 .pasos-exp .n{font-family:var(--f-mono); font-size:11px; font-weight:600; color:var(--muted)}
 .pasos-exp .tx b{font-size:14px; font-weight:600; display:block; margin-bottom:2px}
 .pasos-exp .tx span{font-size:13.5px; line-height:1.5; color:var(--ink-2)}
-.pasos-exp .d{
-  font-family:var(--f-mono); font-size:11.5px; color:var(--muted); white-space:nowrap;
-  font-variant-numeric:tabular-nums;
-}
 
 /* encabezados de familia */
 .famhead{
@@ -312,13 +315,10 @@ button{font:inherit; cursor:pointer; border-radius:3px}
 .block{margin-bottom:26px}
 .block:last-child{margin-bottom:0}
 
-/* cronograma */
-.timeband{display:flex; height:7px; border-radius:2px; overflow:hidden; margin-bottom:16px; background:var(--surface-2)}
-.timeband i{display:block; border-right:1px solid var(--surface)}
-.timeband i:last-child{border-right:0}
+/* procedimiento */
 .steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
 .step{
-  display:grid; grid-template-columns:26px 1fr auto; gap:12px; align-items:start;
+  display:grid; grid-template-columns:26px 1fr; gap:12px; align-items:start;
   padding:11px 12px 11px 8px; border:1px solid transparent; border-radius:3px;
   background:none; width:100%; text-align:left; color:inherit; font:inherit;
 }
@@ -333,15 +333,9 @@ button{font:inherit; cursor:pointer; border-radius:3px}
 :root[data-theme="dark"] .step[aria-expanded="true"] .num,
 :root:not([data-theme="light"]) .step[aria-expanded="true"] .num{color:var(--paper)}
 .step .ttl{font-size:14px; font-weight:500; line-height:1.35}
-.step .dur{font-family:var(--f-mono); font-size:11.5px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
 .step .detail{grid-column:2/-1; font-size:13.5px; color:var(--ink-2); line-height:1.55; margin-top:7px; max-width:58ch}
 .step[aria-expanded="false"] .detail{display:none}
 
-.timer{
-  margin-top:14px; border:1px solid var(--rule); border-radius:3px; padding:12px 14px;
-  display:flex; align-items:center; gap:14px; background:var(--surface);
-}
-.timer .clock{
   font-family:var(--f-mono); font-size:26px; font-weight:500; font-variant-numeric:tabular-nums;
   letter-spacing:.02em; line-height:1; color:var(--ink);
 }
@@ -511,8 +505,7 @@ footer .sig{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.06em; t
 
   <section class="blk">
     <h2>Cómo se toma el examen</h2>
-    <p class="blk-intro">Cinco pasos, entre 10 y 12 minutos por estudiante sin contar la deliberación del tribunal. Ese tiempo acotado es lo que hace viable una mesa de alta concurrencia.</p>
-    <div class="mini-band" id="mini-band" aria-hidden="true"></div>
+    <p class="blk-intro">Cinco pasos, del sorteo de la tarjeta al registro en acta. Los tiempos de cada instancia los coordina el tribunal en la mesa.</p>
     <ol class="pasos-exp" id="pasos-exp"></ol>
   </section>
 
@@ -537,19 +530,19 @@ footer .sig{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.06em; t
       <div class="uso-item">
         <span class="uso-n">1</span>
         <div>
-          <b>Elegí una tarjeta.</b> <em>Sortear tarjeta</em> entrega una al azar, como en la mesa real. <em>Explorar banco</em> abre las 53 agrupadas por eje para ir a una en particular.
+          <b>Elegí una tarjeta.</b> <em>Sortear tarjeta</em> entrega una al azar, como en la mesa real. <em>Explorar banco</em> abre las 40 agrupadas por eje para ir a una en particular.
         </div>
       </div>
       <div class="uso-item">
         <span class="uso-n">2</span>
         <div>
-          <b>Comparí las dos columnas.</b> A la izquierda, lo único que recibe el estudiante: la situación y su cronograma. A la derecha, lo que el tribunal tiene y el estudiante no ve. Están una al lado de la otra a propósito: esa asimetría es el dispositivo.
+          <b>Comparí las dos columnas.</b> A la izquierda, lo único que recibe el estudiante: la situación y el procedimiento. A la derecha, lo que el tribunal tiene y el estudiante no ve. Están una al lado de la otra a propósito: esa asimetría es el dispositivo.
         </div>
       </div>
       <div class="uso-item">
         <span class="uso-n">3</span>
         <div>
-          <b>Probá los tiempos.</b> En el cronograma, cada paso se despliega al hacerle clic, y los que tienen tiempo asignado traen un cronómetro que corre de verdad.
+          <b>Recorré el procedimiento.</b> Cada paso se despliega al hacerle clic y muestra qué hace el estudiante en esa instancia.
         </div>
       </div>
       <div class="uso-item">
@@ -583,7 +576,7 @@ footer .sig{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.06em; t
       <div class="pane-head">
         <h2>Vista del estudiante</h2>
         <span class="seal">Entrega en mesa</span>
-        <p>Recibe únicamente la situación física y el cronograma de su exposición.</p>
+        <p>Recibe únicamente la situación física y el procedimiento del examen.</p>
       </div>
       <div class="pane-body">
         <article class="tarjeta" id="t-est">
@@ -594,16 +587,9 @@ footer .sig{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.06em; t
         </article>
 
         <div class="block">
-          <span class="label">Cronograma de exposición — Art. 4, procedimiento operativo</span>
-          <div class="timeband" id="band" aria-hidden="true"></div>
+          <span class="label">Procedimiento del examen — Art. 4</span>
           <ul class="steps" id="steps"></ul>
-          <div class="timer" id="timer">
-            <span class="clock" id="clock">02:00</span>
-            <span class="lbl" id="tlbl">Tiempo de organización</span>
-            <button class="btn" id="play">Iniciar</button>
-            <button class="btn" id="reset">Reiniciar</button>
-          </div>
-          <p class="note">Duración total de la intervención: entre 10 y 12 minutos por estudiante, sin contar la deliberación del tribunal. Es el parámetro que sostiene la viabilidad operativa de mesas de alta concurrencia (Art. 2, cuarto pilar).</p>
+          <p class="note">Los tiempos de organización y de exposición no están fijados en el protocolo: los coordina el tribunal examinador al inicio de la mesa.</p>
         </div>
       </div>
     </section>
@@ -712,19 +698,19 @@ const RUBRICA = [
 ];
 
 const PROTOCOLO = [
-  { paso: 1, titulo: "Sorteo de la tarjeta", dur: null, durTexto: "Sin tiempo asignado",
+  { paso: 1, titulo: "Sorteo de la tarjeta",
     estudiante: "Extraés una tarjeta del Banco Oficial. Recibís únicamente la descripción de la situación física y el enunciado problemático.",
     tribunal: "Registra el número de tarjeta sorteada en la Ficha Individual (campo «Tarjeta T-___»)." },
-  { paso: 2, titulo: "Tiempo de organización", dur: 120, durTexto: "2 minutos",
+  { paso: 2, titulo: "Organización de la exposición",
     estudiante: "Analizás la situación asignada, ordenás tus ideas y estructurás la exposición oral inicial. Podés tomar notas.",
-    tribunal: "No interviene. Controla el cumplimiento del lapso." },
-  { paso: 3, titulo: "Entrevista estructurada", dur: 420, durTexto: "5 a 7 minutos",
+    tribunal: "No interviene." },
+  { paso: 3, titulo: "Entrevista estructurada",
     estudiante: "Exponés la situación y respondés las preguntas guía del tribunal sobre claridad conceptual y capacidad de modelización.",
     tribunal: "Conduce la entrevista sobre las preguntas guía asociadas a la tarjeta. Puede solicitar desarrollos analíticos, esquemas, gráficos o diagramas de cuerpo libre en pizarra." },
-  { paso: 4, titulo: "Pregunta integradora obligatoria", dur: 180, durTexto: "Aprox. 3 minutos",
+  { paso: 4, titulo: "Pregunta integradora obligatoria",
     estudiante: "Respondés al menos una pregunta vinculada a un eje temático distinto al de tu tarjeta.",
     tribunal: "Incorpora obligatoriamente una pregunta de otro eje para evaluar la visión global del programa." },
-  { paso: 5, titulo: "Calificación y registro en acta", dur: null, durTexto: "Sin exposición",
+  { paso: 5, titulo: "Calificación y registro en acta",
     estudiante: "Finaliza tu intervención. El tribunal delibera.",
     tribunal: "Evalúa mediante la Rúbrica Institucional y asienta los puntajes en la Ficha Individual de Evaluación (FI-F1-01 v1.0)." }
 ];
@@ -1505,6 +1491,7 @@ const TARJETAS = [
   integradora: { eje: "D", t: "Cada paso de un peatón transfiere cantidad de movimiento lateral a la estructura. Planteá cómo una sucesión de impulsos en fase produce amplitudes crecientes." }
 }
 ];
+
 </script>
 <script>
 (function(){
@@ -1554,18 +1541,12 @@ const TARJETAS = [
     seleccionar(t.id);
   });
 
-  /* ── cronograma ── */
-  const totalSec = PROTOCOLO.reduce((a,p)=>a+(p.dur||0),0);
-  $("#band").innerHTML = PROTOCOLO.filter(p=>p.dur).map(p=>
-    `<i style="width:${(p.dur/totalSec*100).toFixed(1)}%;background:var(--eje);opacity:${p.paso===3?1:.45}"></i>`
-  ).join("");
-
+  /* ── procedimiento ── */
   function pintarPasos(){
     $("#steps").innerHTML = PROTOCOLO.map(p=>`
       <li><button class="step" data-paso="${p.paso}" aria-expanded="${p.paso===pasoAbierto}">
         <span class="num">${p.paso}</span>
         <span class="ttl">${p.titulo}</span>
-        <span class="dur">${p.durTexto}</span>
         <span class="detail">${p.estudiante}</span>
       </button></li>`).join("");
   }
@@ -1574,44 +1555,8 @@ const TARJETAS = [
     if(!b) return;
     pasoAbierto = Number(b.dataset.paso);
     pintarPasos();
-    prepararTimer();
   });
 
-  /* ── timer ── */
-  let restante = 120, corriendo = false, handle = null;
-  function fmt(s){
-    const neg = s<0, a = Math.abs(s);
-    return (neg?"+":"") + String(Math.floor(a/60)).padStart(2,"0") + ":" + String(a%60).padStart(2,"0");
-  }
-  function pintarClock(){
-    const c = $("#clock");
-    c.textContent = fmt(restante);
-    c.classList.toggle("over", restante<0);
-  }
-  function prepararTimer(){
-    detener();
-    const p = PROTOCOLO.find(x=>x.paso===pasoAbierto);
-    const t = $("#timer");
-    if(!p.dur){
-      t.style.display = "none";
-      return;
-    }
-    t.style.display = "flex";
-    restante = p.dur;
-    $("#tlbl").textContent = p.titulo + (p.paso===3 ? " — el mínimo reglamentario son 5 minutos" : "");
-    pintarClock();
-  }
-  function detener(){
-    corriendo = false; clearInterval(handle); handle = null;
-    $("#play").textContent = "Iniciar";
-  }
-  $("#play").addEventListener("click", ()=>{
-    if(corriendo){ detener(); return; }
-    corriendo = true;
-    $("#play").textContent = "Pausar";
-    handle = setInterval(()=>{ restante--; pintarClock(); }, 1000);
-  });
-  $("#reset").addEventListener("click", prepararTimer);
 
   /* ── rúbrica ── */
   const sugerido = (max, nivel) =>
@@ -1702,23 +1647,15 @@ const TARJETAS = [
     $("#integradora .src").textContent = `Procedencia: ${ie.tag} — ${ie.nombre}`;
 
     pintarPasos();
-    prepararTimer();
     pintarRubrica();
   }
 
   /* ── contenido de la vista "El proyecto" ── */
   (function explicacion(){
-    const conDur = PROTOCOLO.filter(p=>p.dur);
-    const sumaDur = conDur.reduce((a,p)=>a+p.dur, 0);
-    $("#mini-band").innerHTML = conDur.map(p=>
-      `<i style="flex:${p.dur}" title="${p.titulo}"></i>`
-    ).join("");
-
     $("#pasos-exp").innerHTML = PROTOCOLO.map(p=>`
       <li>
         <span class="n">${p.paso}</span>
         <span class="tx"><b>${p.titulo}</b><span>${p.estudiante}</span></span>
-        <span class="d">${p.durTexto}</span>
       </li>`).join("");
 
     let fPrev = null;
@@ -1798,6 +1735,8 @@ const TARJETAS = [
 })();
 </script>
 
+</body></html>
+
 <script>
 (function(){
   var root = document.documentElement, KEY = "fisica1-tema";
@@ -1814,6 +1753,5 @@ const TARJETAS = [
   });
 })();
 </script>
-
 </body>
 </html>
