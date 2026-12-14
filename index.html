@@ -14,12 +14,29 @@
   body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
   img{max-width:100%}
   [hidden]{display:none!important}
+
+/* Extracción de dos tarjetas */
+.extr{border:1px solid var(--rule-2); background:var(--card, var(--surface)); padding:16px 18px; margin:0 0 18px; border-radius:8px}
+.extr-h{margin:0 0 12px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600}
+.extr-g{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px}
+.extr-o{border:1px solid var(--rule-2); border-left:5px solid var(--xc, var(--ink)); padding:12px 14px; display:flex; flex-direction:column; gap:6px; min-width:0; background:var(--paper, transparent)}
+.extr-o[data-sel="true"]{outline:2px solid var(--xc, var(--ink)); outline-offset:1px}
+.extr-o[data-sel="false"]{opacity:.55}
+.extr-o code{font-weight:700; font-size:13px}
+.extr-o .xm{font-size:12px; color:var(--muted)}
+.extr-o b{font-size:15px; line-height:1.3}
+.extr-o p{margin:0; font-size:13px; line-height:1.45; color:var(--ink-2)}
+.extr-o button{align-self:flex-start; margin-top:4px; border:1px solid var(--rule-2); background:transparent; color:var(--ink); padding:7px 12px; border-radius:6px; font:inherit; font-size:13px; font-weight:600; cursor:pointer}
+.extr-o button:hover{border-color:var(--ink)}
+.extr-reg{margin:12px 0 0; font-size:13px; color:var(--ink-2)}
+.extr-reg:empty{display:none}
 </style>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
 </head><body>
 <title>Examen Integrador Física I</title>
+<meta name="claude:search" content="Dispositivo de consulta del banco de 53 tarjetas del examen final oral integrador de Física I. Sortea dos tarjetas, el estudiante elige una y la pantalla muestra lado a lado lo que recibe el estudiante y lo que conduce el tribunal, con preguntas guía, pregunta integradora y rúbrica de diez puntos.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 
 <style>
@@ -452,7 +469,7 @@ footer .sig{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.06em; t
     </nav>
 
     <div class="toolbar" id="toolbar" hidden>
-      <button class="btn btn-primary" id="sortear"><span class="dice">◇</span> Sortear tarjeta</button>
+      <button class="btn btn-primary" id="sortear"><span class="dice">◇</span> Sortear dos tarjetas</button>
       <button class="btn" id="explorar" aria-pressed="false" aria-controls="banco">Explorar banco</button>
       <button class="btn" id="tema" title="Cambiar entre tema claro y oscuro">
         <span class="dice" aria-hidden="true">◐</span> Tema
@@ -475,7 +492,7 @@ footer .sig{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.06em; t
 <!-- ═════════════════ VISTA: EL PROYECTO ═════════════════ -->
 <section id="vista-proyecto" role="tabpanel" aria-labelledby="nav-proyecto">
 
-  <p class="lede">Física I reemplaza el sistema de preguntas aleatorias, de tema al azar del programa o de examen consensuado entre los profesores por una matriz estructurada de tarjetas. En lugar de sortear un tema del programa y pedir que se exponga, ahora se sortea una <strong>situación física real de la ingeniería</strong> y se evalúa qué puede hacer el estudiante con ella: si la entiende, si la sabe modelizar, si la conecta con el resto del programa y si la sabe explicar.</p>
+  <p class="lede">Física I reemplaza el sistema de preguntas aleatorias, de tema al azar del programa o de examen consensuado entre los profesores por una matriz estructurada de tarjetas. En lugar de sortear un tema del programa y pedir que se exponga, ahora el estudiante extrae dos tarjetas y elige una <strong>situación física real de la ingeniería</strong> y se evalúa qué puede hacer el estudiante con ella: si la entiende, si la sabe modelizar, si la conecta con el resto del programa y si la sabe explicar.</p>
   <p class="lede-2">Esta pantalla es el dispositivo de consulta de ese banco: permite ver, para cualquiera de las 53 tarjetas, exactamente qué recibe el estudiante y exactamente con qué la evalúa el tribunal.</p>
 
   <section class="blk">
@@ -505,7 +522,7 @@ footer .sig{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.06em; t
 
   <section class="blk">
     <h2>Cómo se toma el examen</h2>
-    <p class="blk-intro">Cinco pasos, del sorteo de la tarjeta al registro en acta. Los tiempos de cada instancia los coordina el tribunal en la mesa.</p>
+    <p class="blk-intro">Cinco pasos, de la extracción de dos tarjetas y la elección de una al registro en acta. Los tiempos de cada instancia los coordina el tribunal en la mesa.</p>
     <ol class="pasos-exp" id="pasos-exp"></ol>
   </section>
 
@@ -530,7 +547,7 @@ footer .sig{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.06em; t
       <div class="uso-item">
         <span class="uso-n">1</span>
         <div>
-          <b>Elegí una tarjeta.</b> <em>Sortear tarjeta</em> entrega una al azar, como en la mesa real. <em>Explorar banco</em> abre las 40 agrupadas por eje para ir a una en particular.
+          <b>Elegí una tarjeta.</b> <em>Sortear dos tarjetas</em> extrae dos al azar, como en la mesa real, y el estudiante elige la que va a defender. <em>Explorar banco</em> abre las 53 agrupadas por eje para ir a una en particular.
         </div>
       </div>
       <div class="uso-item">
@@ -569,6 +586,11 @@ footer .sig{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.06em; t
     <button role="tab" aria-selected="false" data-pane="tribunal">Vista del tribunal</button>
   </div>
 
+<div class="extr" id="extr" hidden>
+  <p class="extr-h">Tarjetas extraídas · el estudiante elige una para defender</p>
+  <div class="extr-g" id="extr-g"></div>
+  <p class="extr-reg" id="extr-reg"></p>
+</div>
   <div class="split" id="split" data-pane="estudiante">
 
     <!-- ───── ESTUDIANTE ───── -->
@@ -698,9 +720,9 @@ const RUBRICA = [
 ];
 
 const PROTOCOLO = [
-  { paso: 1, titulo: "Sorteo de la tarjeta",
-    estudiante: "Extraés una tarjeta del Banco Oficial. Recibís únicamente la descripción de la situación física y el enunciado problemático.",
-    tribunal: "Registra el número de tarjeta sorteada en la Ficha Individual (campo «Tarjeta T-___»)." },
+  { paso: 1, titulo: "Extracción y elección de la tarjeta",
+    estudiante: "Extraés dos tarjetas del Banco Oficial y elegís una para defender. De la tarjeta elegida recibís únicamente la descripción de la situación física y el enunciado problemático.",
+    tribunal: "Registra en la Ficha Individual los códigos de las dos tarjetas extraídas y el de la tarjeta elegida." },
   { paso: 2, titulo: "Organización de la exposición",
     estudiante: "Analizás la situación asignada, ordenás tus ideas y estructurás la exposición oral inicial. Podés tomar notas.",
     tribunal: "No interviene." },
@@ -1535,11 +1557,7 @@ const TARJETAS = [
     if(!open) $("#banco").scrollIntoView({behavior:"smooth", block:"nearest"});
   });
 
-  $("#sortear").addEventListener("click", ()=>{
-    let t; do { t = TARJETAS[Math.floor(Math.random()*TARJETAS.length)]; }
-    while(TARJETAS.length>1 && t.id===actual.id);
-    seleccionar(t.id);
-  });
+  $("#sortear").addEventListener("click", ()=>window.__sortearDos());
 
   /* ── procedimiento ── */
   function pintarPasos(){
@@ -1559,8 +1577,8 @@ const TARJETAS = [
 
 
   /* ── rúbrica ── */
-  const sugerido = (max, nivel) =>
-    nivel==="excelente" ? max : nivel==="adecuado" ? Math.round(max*0.6*2)/2 : 0;
+  const REF = {4:{excelente:4,adecuado:3,insuficiente:1}, 3:{excelente:3,adecuado:2,insuficiente:0.5}, 2:{excelente:2,adecuado:1,insuficiente:0}, 1:{excelente:1,adecuado:0.5,insuficiente:0}};
+  const sugerido = (max, nivel) => (REF[max]||{})[nivel] ?? 0;
 
   function pintarRubrica(){
     $("#rubrica").innerHTML = RUBRICA.map(c=>{
@@ -1597,6 +1615,7 @@ const TARJETAS = [
   $("#limpiar").addEventListener("click", ()=>{ scores = {}; pintarRubrica(); });
 
   /* ── selección de tarjeta ── */
+  window.__elegir = id => seleccionar(id);
   function seleccionar(id){
     actual = byId(id) || actual;
     scores = {};
@@ -1737,6 +1756,31 @@ const TARJETAS = [
 
 </body></html>
 
+<script>
+/* Extracción de dos tarjetas y elección de una */
+(function(){
+  const g=document.getElementById("extr-g"), box=document.getElementById("extr"), reg=document.getElementById("extr-reg");
+  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const corta=s=>s.length>230?s.slice(0,s.lastIndexOf(" ",225))+" …":s;
+  let par=[];
+  window.__sortearDos=function(){
+    const pool=TARJETAS;
+    const a=pool[Math.floor(Math.random()*pool.length)]; let b;
+    do{ b=pool[Math.floor(Math.random()*pool.length)]; }while(b.id===a.id && pool.length>1);
+    par=[a,b]; reg.textContent=""; pintar(null); box.hidden=false;
+    box.scrollIntoView({behavior:"smooth", block:"nearest"});
+  };
+  function pintar(sel){
+    g.innerHTML=par.map(t=>`<div class="extr-o" style="--xc:${getComputedStyle(document.documentElement).getPropertyValue("--fam-"+EJES[t.eje].familia).trim()||"#333"}" ${sel?`data-sel="${t.id===sel}"`:""}>
+      <div><code>${t.id}</code> <span class="xm">${e(EJES[t.eje].tag+" · "+EJES[t.eje].nombre)}</span></div>
+      <b>${e(t.titulo)}</b><p>${e(corta(t.situacion))}</p>
+      <button data-id="${t.id}">${sel===t.id?"Tarjeta elegida":"Elegir esta tarjeta"}</button></div>`).join("");
+  }
+  g.addEventListener("click",ev=>{const btn=ev.target.closest("button"); if(!btn) return; const id=btn.dataset.id;
+    pintar(id); window.__elegir(id);
+    reg.innerHTML=`Registro en la Ficha FI-F1-01: tarjetas extraídas <b>${par[0].id}</b> y <b>${par[1].id}</b> · tarjeta defendida <b>${id}</b>.`;});
+})();
+</script>
 <script>
 (function(){
   var root = document.documentElement, KEY = "fisica1-tema";
